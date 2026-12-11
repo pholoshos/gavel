@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+*.local
+.vite
+.DS_Store
+*.log
+coverage
+.env
+.env.*
+!.env.example
+# large binaries stay out of the repo unless deliberately committed
+public/assets/**/*.zip
+
+# build output for the vendored engine bundle, and incremental tsc caches
+dist-engine
+*.tsbuildinfo

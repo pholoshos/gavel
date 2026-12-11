@@ -1,0 +1,40 @@
+{
+  "name": "gavel",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "GAVEL — a low-poly 3D debate arena battler. Study, equip a briefcase, and argue your way from the classroom to the world stage.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "voice": "node scripts/render-voice.mjs",
+    "voice:dry": "node scripts/render-voice.mjs --dry-run",
+    "voice:list": "node scripts/render-voice.mjs --list-voices",
+    "engine:bundle": "vite build --config vite.engine.config.ts",
+    "engine:vendor": "node scripts/vendor-engine.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io-client": "^4.8.4",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
