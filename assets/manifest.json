@@ -1,0 +1,4653 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-11",
+  "scale": {
+    "metresPerModelUnit": 2.0,
+    "upAxis": "Y",
+    "howDerived": "Kenney Furniture Kit doorway.glb is 1.0095 units tall and a real door is ~2.0m; desk.glb is 0.3844 units tall and a real desk is ~0.77m. The Mini Shop / Mini Arena / Mini Characters packs share the same 1-tile = 1-unit grid, so 2.0 is used for all four packs to keep one consistent world.",
+    "characterHeightUnits": 0.671,
+    "characterHeightNote": "Mini Characters stand 0.671 units tall in bind pose (body-mesh POSITION max Y 0.368 + head-mesh to 0.671). At 2.0 m/unit that is ~1.34m, i.e. deliberately chibi next to a 2m wall. Use 2.6 m/unit for characters only if you want 1.75m humans."
+  },
+  "roles": {
+    "podium": {
+      "id": "evidence-stand",
+      "approximate": true,
+      "note": "Mini Shop display-small: narrow 0.39x0.83x0.28 unit pedestal stand, closest thing to a lectern in any CC0 pack found."
+    },
+    "judge-bench": {
+      "compose": [
+        "low-cabinet-wide",
+        "counsel-table"
+      ],
+      "approximate": true,
+      "note": "No single bench model. cabinetTelevisionDoors (1.16x0.31x0.28u) with a table on top reads as a raised bench."
+    },
+    "audience-chair": {
+      "id": "audience-chair"
+    },
+    "audience-riser": {
+      "id": "audience-riser"
+    },
+    "lecture-desk": {
+      "id": "lecture-desk"
+    },
+    "student-desk": {
+      "id": "desk-corner",
+      "note": "Or reuse lecture-desk in rows."
+    },
+    "witness-stand": {
+      "compose": [
+        "witness-chair",
+        "barrier-rail"
+      ],
+      "approximate": true
+    },
+    "bookshelf": {
+      "id": "bookshelf-open",
+      "alternates": [
+        "bookshelf-closed",
+        "bookshelf-wide"
+      ]
+    },
+    "flag": {
+      "id": "banner-flag",
+      "approximate": true,
+      "note": "Mini Arena banner.glb (pole + pennant). No national flag model exists."
+    },
+    "speaker-suitable": {
+      "id": "speaker-suitable"
+    },
+    "speaker-casual": {
+      "id": "speaker-casual"
+    },
+    "judge": {
+      "id": "judge"
+    },
+    "bailiff": {
+      "id": "bailiff"
+    },
+    "clock": null,
+    "gavel": null,
+    "microphone": null
+  },
+  "unavailable": [
+    "gavel",
+    "microphone",
+    "clock",
+    "whiteboard",
+    "national-flag",
+    "scales-of-justice"
+  ],
+  "packs": {
+    "kenney-furniture": {
+      "name": "Furniture Kit (2.0)",
+      "license": "Creative Commons Zero, CC0",
+      "source": "https://kenney.nl/assets/furniture-kit"
+    },
+    "kenney-shop": {
+      "name": "Mini Shop (2.1)",
+      "license": "Creative Commons Zero, CC0",
+      "source": "https://kenney.nl/assets/mini-shop"
+    },
+    "kenney-arena": {
+      "name": "Mini Arena (1.1)",
+      "license": "Creative Commons Zero, CC0",
+      "source": "https://kenney.nl/assets/mini-arena"
+    },
+    "kenney-characters": {
+      "name": "Mini Characters (2.0)",
+      "license": "Creative Commons Zero, CC0",
+      "source": "https://kenney.nl/assets/mini-characters"
+    }
+  },
+  "loading": {
+    "baseUrl": "/assets/",
+    "textureDependency": "kenney-shop / kenney-arena / kenney-characters GLBs reference the relative URI Textures/colormap.png, so the atlas must be served next to the GLB. It is: see each entry's `texture` field. kenney-furniture GLBs are fully embedded.",
+    "nodeNameConvention": "nodeName is the single root scene node of the GLB. For kenney-furniture it is suffixed \"(Clone)\" (e.g. desk(Clone)) and its child meshes are named \"Mesh desk\"/\"Mesh drawer\" (see meshNodes). For the Mini packs nodeName equals the file stem. Characters: nodeName is the root group; geometry lives in body-mesh and head-mesh (meshNodes) under joints root/torso/head/arm-left/arm-right/leg-left/leg-right (skeletonNodes).",
+    "drawers": "kenney-furniture desk/deskCorner/cabinet entries expose a child node \"drawer\" for animation.",
+    "animatedProps": "shop-door (wall-door-rotate) and barrier-gate (fence-door-rotate) ship clips open / close / open-and-close."
+  },
+  "props": [
+    {
+      "id": "lecture-desk",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/desk.glb",
+      "nodeName": "desk(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "desk",
+        "table",
+        "teacher",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.7345,
+        0.3844,
+        0.5563
+      ],
+      "childNodes": [
+        "drawer"
+      ],
+      "meshNodes": [
+        "Mesh desk",
+        "Mesh drawer"
+      ]
+    },
+    {
+      "id": "desk-corner",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/deskCorner.glb",
+      "nodeName": "deskCorner(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "desk",
+        "table",
+        "l-shaped",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.9745,
+        0.3844,
+        1.1508
+      ],
+      "childNodes": [
+        "drawer"
+      ],
+      "meshNodes": [
+        "Mesh deskCorner",
+        "Mesh drawer"
+      ]
+    },
+    {
+      "id": "counsel-table",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/table.glb",
+      "nodeName": "table(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "table",
+        "desk",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.8415,
+        0.3267,
+        0.4474
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "table-glass",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/tableGlass.glb",
+      "nodeName": "tableGlass(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "table",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.8415,
+        0.3267,
+        0.4474
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "table-round",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/tableRound.glb",
+      "nodeName": "tableRound(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "table",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.6928,
+        0.3667,
+        0.8
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "conference-table",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/tableCross.glb",
+      "nodeName": "tableCross(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "table",
+        "large",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        2.0289,
+        0.8272,
+        1.0652
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "conference-table-clothed",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/tableCrossCloth.glb",
+      "nodeName": "tableCrossCloth(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "table",
+        "large",
+        "cloth",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        2.0289,
+        0.8272,
+        1.0652
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "table-coffee",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/tableCoffee.glb",
+      "nodeName": "tableCoffee(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "table",
+        "low",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.661,
+        0.23,
+        0.4
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "table-coffee-square",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/tableCoffeeSquare.glb",
+      "nodeName": "tableCoffeeSquare(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "table",
+        "low",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.4,
+        0.23,
+        0.4
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "side-table",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/sideTable.glb",
+      "nodeName": "sideTable(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "table",
+        "narrow",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.5345,
+        0.3844,
+        0.22
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "side-table-drawers",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/sideTableDrawers.glb",
+      "nodeName": "sideTableDrawers(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "table",
+        "drawers",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.5345,
+        0.3844,
+        0.3863
+      ],
+      "childNodes": [
+        "drawerLeft",
+        "drawerRight"
+      ],
+      "meshNodes": [
+        "Mesh sideTableDrawers",
+        "Mesh drawer",
+        "Mesh drawer"
+      ]
+    },
+    {
+      "id": "audience-chair",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/chair.glb",
+      "nodeName": "chair(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "chair",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.2,
+        0.47,
+        0.2
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "audience-chair-cushioned",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/chairCushion.glb",
+      "nodeName": "chairCushion(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "chair",
+        "seat",
+        "cushion",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.2,
+        0.46,
+        0.2
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "witness-chair",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/chairRounded.glb",
+      "nodeName": "chairRounded(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "chair",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.2,
+        0.455,
+        0.2
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "office-chair",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/chairDesk.glb",
+      "nodeName": "chairDesk(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "chair",
+        "desk",
+        "swivel",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.4787,
+        0.4176,
+        0.4432
+      ],
+      "childNodes": [
+        "chair"
+      ],
+      "meshNodes": [
+        "Mesh chairDesk",
+        "Mesh chair"
+      ]
+    },
+    {
+      "id": "modern-chair",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/chairModernCushion.glb",
+      "nodeName": "chairModernCushion(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "chair",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.2,
+        0.46,
+        0.2
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "modern-chair-framed",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/chairModernFrameCushion.glb",
+      "nodeName": "chairModernFrameCushion(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "chair",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.2,
+        0.46,
+        0.2
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "pew-bench",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/bench.glb",
+      "nodeName": "bench(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "bench",
+        "seat",
+        "audience",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.4,
+        0.47,
+        0.2
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "pew-bench-cushioned",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/benchCushion.glb",
+      "nodeName": "benchCushion(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "bench",
+        "seat",
+        "audience",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.4,
+        0.46,
+        0.2
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "bench-low",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/benchCushionLow.glb",
+      "nodeName": "benchCushionLow(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "bench",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.42,
+        0.2,
+        0.22
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "stool-bar",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/stoolBar.glb",
+      "nodeName": "stoolBar(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "stool",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.2654,
+        0.435,
+        0.2299
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "stool",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/stoolBarSquare.glb",
+      "nodeName": "stoolBarSquare(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "stool",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.1535,
+        0.405,
+        0.1476
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "counsel-chair",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/loungeChair.glb",
+      "nodeName": "loungeChair(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "armchair",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.49,
+        0.46,
+        0.41
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "lounge-chair-relaxed",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/loungeChairRelax.glb",
+      "nodeName": "loungeChairRelax(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "armchair",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.49,
+        0.63,
+        0.6747
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "design-chair",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/loungeDesignChair.glb",
+      "nodeName": "loungeDesignChair(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "armchair",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.7296,
+        0.4,
+        0.41
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "sofa",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/loungeSofa.glb",
+      "nodeName": "loungeSofa(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "sofa",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.98,
+        0.46,
+        0.41
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "sofa-long",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/loungeSofaLong.glb",
+      "nodeName": "loungeSofaLong(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "sofa",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.98,
+        0.46,
+        0.82
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "sofa-corner",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/loungeSofaCorner.glb",
+      "nodeName": "loungeSofaCorner(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "sofa",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.98,
+        0.46,
+        0.98
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "sofa-ottoman",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/loungeSofaOttoman.glb",
+      "nodeName": "loungeSofaOttoman(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "sofa",
+        "footstool",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.4398,
+        0.23,
+        0.45
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "design-sofa",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/loungeDesignSofa.glb",
+      "nodeName": "loungeDesignSofa(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "sofa",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1.12,
+        0.4,
+        0.41
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "design-sofa-corner",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/loungeDesignSofaCorner.glb",
+      "nodeName": "loungeDesignSofaCorner(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "sofa",
+        "seat",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1.3498,
+        0.4,
+        1.3498
+      ],
+      "childNodes": [
+        "Group"
+      ],
+      "meshNodes": [
+        "Mesh loungeDesignSofaCorner",
+        "Mesh Group 325"
+      ]
+    },
+    {
+      "id": "bookshelf-open",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/bookcaseOpen.glb",
+      "nodeName": "bookcaseOpen(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "bookshelf",
+        "storage",
+        "library",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.4,
+        0.88,
+        0.25
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "bookshelf-closed",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/bookcaseClosed.glb",
+      "nodeName": "bookcaseClosed(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "bookshelf",
+        "storage",
+        "library",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.4,
+        0.85,
+        0.25
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "bookshelf-wide",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/bookcaseClosedWide.glb",
+      "nodeName": "bookcaseClosedWide(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "bookshelf",
+        "storage",
+        "library",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.8,
+        0.79,
+        0.25
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "bookshelf-cabinet",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/bookcaseClosedDoors.glb",
+      "nodeName": "bookcaseClosedDoors(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "bookshelf",
+        "cabinet",
+        "library",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.56,
+        0.85,
+        0.27
+      ],
+      "childNodes": [
+        "doorLeft",
+        "doorRight"
+      ],
+      "meshNodes": [
+        "Mesh bookcaseClosedDoors",
+        "Mesh doorLeft",
+        "Mesh doorRight"
+      ]
+    },
+    {
+      "id": "bookshelf-low",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/bookcaseOpenLow.glb",
+      "nodeName": "bookcaseOpenLow(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "bookshelf",
+        "storage",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.4,
+        0.4,
+        0.25
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "book-stack",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/books.glb",
+      "nodeName": "books(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "book",
+        "prop",
+        "library",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.1504,
+        0.1039,
+        0.0945
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "low-cabinet",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/cabinetTelevision.glb",
+      "nodeName": "cabinetTelevision(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "cabinet",
+        "bench-base",
+        "storage",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.8,
+        0.31,
+        0.25
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "low-cabinet-wide",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/cabinetTelevisionDoors.glb",
+      "nodeName": "cabinetTelevisionDoors(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "cabinet",
+        "bench-base",
+        "storage",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1.16,
+        0.31,
+        0.28
+      ],
+      "childNodes": [
+        "doorLeft",
+        "doorRight"
+      ],
+      "meshNodes": [
+        "Mesh cabinetTelevisionDoors",
+        "Mesh doorLeft",
+        "Mesh doorRight"
+      ]
+    },
+    {
+      "id": "low-cabinet-narrow",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/cabinetBed.glb",
+      "nodeName": "cabinetBed(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "cabinet",
+        "storage",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.266,
+        0.2332,
+        0.2173
+      ],
+      "childNodes": [
+        "door"
+      ],
+      "meshNodes": [
+        "Mesh cabinetBed",
+        "Mesh door"
+      ]
+    },
+    {
+      "id": "coat-rack",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/coatRackStanding.glb",
+      "nodeName": "coatRackStanding(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "coat-rack",
+        "prop",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.2728,
+        0.77,
+        0.2728
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "coat-rack-wall",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/coatRack.glb",
+      "nodeName": "coatRack(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "coat-rack",
+        "prop",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.448,
+        0.28,
+        0.1344
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "monitor",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/computerScreen.glb",
+      "nodeName": "computerScreen(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "screen",
+        "computer",
+        "prop",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.3927,
+        0.2943,
+        0.104
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "keyboard",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/computerKeyboard.glb",
+      "nodeName": "computerKeyboard(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "computer",
+        "prop",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.2822,
+        0.0276,
+        0.1182
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "mouse",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/computerMouse.glb",
+      "nodeName": "computerMouse(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "computer",
+        "prop",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.0497,
+        0.0236,
+        0.0851
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "laptop",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/laptop.glb",
+      "nodeName": "laptop(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "computer",
+        "prop",
+        "desk",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.6,
+        0.3677,
+        0.5456
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "display-screen",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/televisionModern.glb",
+      "nodeName": "televisionModern(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "screen",
+        "tv",
+        "prop",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.6848,
+        0.4547,
+        0.1284
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "tv-vintage",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/televisionVintage.glb",
+      "nodeName": "televisionVintage(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "screen",
+        "tv",
+        "prop",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.41,
+        0.27,
+        0.27
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "radio",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/radio.glb",
+      "nodeName": "radio(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "audio",
+        "prop",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.315,
+        0.2282,
+        0.0975
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "pa-speaker",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/speaker.glb",
+      "nodeName": "speaker(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "speaker",
+        "audio",
+        "sound",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.148,
+        0.6364,
+        0.148
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "desk-speaker",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/speakerSmall.glb",
+      "nodeName": "speakerSmall(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "speaker",
+        "audio",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.148,
+        0.298,
+        0.1332
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "potted-plant",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/pottedPlant.glb",
+      "nodeName": "pottedPlant(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "plant",
+        "decor",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.255,
+        0.5358,
+        0.291
+      ],
+      "childNodes": [
+        "plant"
+      ],
+      "meshNodes": [
+        "Mesh pottedPlant",
+        "Mesh plant"
+      ]
+    },
+    {
+      "id": "desk-plant",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/plantSmall1.glb",
+      "nodeName": "plantSmall1(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "plant",
+        "decor",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.1893,
+        0.28,
+        0.1893
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "desk-plant-2",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/plantSmall2.glb",
+      "nodeName": "plantSmall2(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "plant",
+        "decor",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.1893,
+        0.28,
+        0.1893
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "desk-plant-3",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/plantSmall3.glb",
+      "nodeName": "plantSmall3(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "plant",
+        "decor",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.1697,
+        0.29,
+        0.196
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "trashcan",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/trashcan.glb",
+      "nodeName": "trashcan(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "bin",
+        "prop",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.496,
+        0.9064,
+        0.44
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "stuffed-bear",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/bear.glb",
+      "nodeName": "bear(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "toy",
+        "classroom",
+        "prop",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.3897,
+        0.45,
+        0.2475
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "cushion",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/pillow.glb",
+      "nodeName": "pillow(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "decor",
+        "soft",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.23,
+        0.2222,
+        0.0885
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "cushion-long",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/pillowLong.glb",
+      "nodeName": "pillowLong(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "decor",
+        "soft",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.3866,
+        0.2222,
+        0.0885
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "rug-rectangle",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/rugRectangle.glb",
+      "nodeName": "rugRectangle(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "rug",
+        "floor-decor",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1.57,
+        0.01,
+        0.92
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "rug-round",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/rugRound.glb",
+      "nodeName": "rugRound(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "rug",
+        "floor-decor",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.92,
+        0.01,
+        0.92
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "rug-square",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/rugSquare.glb",
+      "nodeName": "rugSquare(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "rug",
+        "floor-decor",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.9043,
+        0.01,
+        0.92
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "rug-rounded",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/rugRounded.glb",
+      "nodeName": "rugRounded(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "rug",
+        "floor-decor",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1.57,
+        0.01,
+        0.92
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "doormat",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/rugDoormat.glb",
+      "nodeName": "rugDoormat(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "rug",
+        "floor-decor",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.4293,
+        0.01,
+        0.237
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "ceiling-fan",
+      "category": "furniture",
+      "file": "kenney-furniture/furniture/ceilingFan.glb",
+      "nodeName": "ceilingFan(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "ceiling",
+        "prop",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.4547,
+        0.1337,
+        0.5251
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "wall",
+      "category": "structure",
+      "file": "kenney-furniture/structure/wall.glb",
+      "nodeName": "wall(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "wall",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1,
+        1.2895,
+        0.05
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "wall-half",
+      "category": "structure",
+      "file": "kenney-furniture/structure/wallHalf.glb",
+      "nodeName": "wallHalf(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "wall",
+        "structure",
+        "partition",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.5,
+        1.2895,
+        0.05
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "wall-corner",
+      "category": "structure",
+      "file": "kenney-furniture/structure/wallCorner.glb",
+      "nodeName": "wallCorner(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "wall",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.55,
+        1.2895,
+        0.55
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "wall-doorway",
+      "category": "structure",
+      "file": "kenney-furniture/structure/wallDoorway.glb",
+      "nodeName": "wallDoorway(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "wall",
+        "door",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1,
+        1.2895,
+        0.0891
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "wall-doorway-wide",
+      "category": "structure",
+      "file": "kenney-furniture/structure/wallDoorwayWide.glb",
+      "nodeName": "wallDoorwayWide(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "wall",
+        "door",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1,
+        1.2895,
+        0.0891
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "wall-window",
+      "category": "structure",
+      "file": "kenney-furniture/structure/wallWindow.glb",
+      "nodeName": "wallWindow(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "wall",
+        "window",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1,
+        1.2895,
+        0.0891
+      ],
+      "childNodes": [
+        "window"
+      ],
+      "meshNodes": [
+        "Mesh wallWindow",
+        "Mesh window"
+      ]
+    },
+    {
+      "id": "wall-window-sliding",
+      "category": "structure",
+      "file": "kenney-furniture/structure/wallWindowSlide.glb",
+      "nodeName": "wallWindowSlide(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "wall",
+        "window",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1,
+        1.2895,
+        0.0891
+      ],
+      "childNodes": [
+        "windowBottom",
+        "windowTop"
+      ],
+      "meshNodes": [
+        "Mesh wallWindowSlide",
+        "Mesh windowBottom",
+        "Mesh windowTop"
+      ]
+    },
+    {
+      "id": "doorway-frame",
+      "category": "structure",
+      "file": "kenney-furniture/structure/doorway.glb",
+      "nodeName": "doorway(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "door",
+        "frame",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.486,
+        1.0095,
+        0.1458
+      ],
+      "childNodes": [
+        "door"
+      ],
+      "meshNodes": [
+        "Mesh doorway",
+        "Mesh door"
+      ]
+    },
+    {
+      "id": "doorway-open",
+      "category": "structure",
+      "file": "kenney-furniture/structure/doorwayOpen.glb",
+      "nodeName": "doorwayOpen(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "door",
+        "frame",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.486,
+        1.0095,
+        0.0891
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "wall-paneling",
+      "category": "structure",
+      "file": "kenney-furniture/structure/paneling.glb",
+      "nodeName": "paneling(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "wall",
+        "wood",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.5,
+        0.5948,
+        0.03
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "stairs",
+      "category": "structure",
+      "file": "kenney-furniture/structure/stairs.glb",
+      "nodeName": "stairs(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "stairs",
+        "riser",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1.8234,
+        1.3395,
+        0.79
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "stairs-open",
+      "category": "structure",
+      "file": "kenney-furniture/structure/stairsOpen.glb",
+      "nodeName": "stairsOpen(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "stairs",
+        "riser",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1.8234,
+        1.3395,
+        0.79
+      ],
+      "childNodes": [
+        "Group",
+        "Group"
+      ],
+      "meshNodes": [
+        "Mesh stairsOpen",
+        "Mesh Group 349",
+        "Mesh Group 349"
+      ]
+    },
+    {
+      "id": "stairs-corner",
+      "category": "structure",
+      "file": "kenney-furniture/structure/stairsCorner.glb",
+      "nodeName": "stairsCorner(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "stairs",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1.7737,
+        1.3395,
+        1.4258
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "stairs-single",
+      "category": "structure",
+      "file": "kenney-furniture/structure/stairsOpenSingle.glb",
+      "nodeName": "stairsOpenSingle(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "stairs",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1.8234,
+        1.3395,
+        0.79
+      ],
+      "childNodes": [
+        "Group"
+      ],
+      "meshNodes": [
+        "Mesh stairsOpenSingle",
+        "Mesh Group 355"
+      ]
+    },
+    {
+      "id": "floor-tile",
+      "category": "structure",
+      "file": "kenney-furniture/structure/floorFull.glb",
+      "nodeName": "floorFull(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "floor",
+        "tile",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        1,
+        0.05,
+        1
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "floor-half",
+      "category": "structure",
+      "file": "kenney-furniture/structure/floorHalf.glb",
+      "nodeName": "floorHalf(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "floor",
+        "tile",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.5,
+        0.05,
+        1
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "floor-corner",
+      "category": "structure",
+      "file": "kenney-furniture/structure/floorCorner.glb",
+      "nodeName": "floorCorner(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "floor",
+        "tile",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.55,
+        0.05,
+        0.55
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "floor-corner-round",
+      "category": "structure",
+      "file": "kenney-furniture/structure/floorCornerRound.glb",
+      "nodeName": "floorCornerRound(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "floor",
+        "tile",
+        "structure",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.55,
+        0.05,
+        0.55
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "floor-lamp",
+      "category": "structure",
+      "file": "kenney-furniture/structure/lampRoundFloor.glb",
+      "nodeName": "lampRoundFloor(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "lamp",
+        "light",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.152,
+        0.86,
+        0.1756
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "floor-lamp-square",
+      "category": "structure",
+      "file": "kenney-furniture/structure/lampSquareFloor.glb",
+      "nodeName": "lampSquareFloor(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "lamp",
+        "light",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.12,
+        0.86,
+        0.12
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "desk-lamp",
+      "category": "structure",
+      "file": "kenney-furniture/structure/lampRoundTable.glb",
+      "nodeName": "lampRoundTable(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "lamp",
+        "light",
+        "desk",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.152,
+        0.3142,
+        0.1756
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "desk-lamp-square",
+      "category": "structure",
+      "file": "kenney-furniture/structure/lampSquareTable.glb",
+      "nodeName": "lampSquareTable(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "lamp",
+        "light",
+        "desk",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.12,
+        0.29,
+        0.12
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "ceiling-lamp",
+      "category": "structure",
+      "file": "kenney-furniture/structure/lampSquareCeiling.glb",
+      "nodeName": "lampSquareCeiling(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "lamp",
+        "light",
+        "ceiling",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.12,
+        0.23,
+        0.12
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "wall-lamp",
+      "category": "structure",
+      "file": "kenney-furniture/structure/lampWall.glb",
+      "nodeName": "lampWall(Clone)",
+      "scaleHint": 2.0,
+      "tags": [
+        "lamp",
+        "light",
+        "wall",
+        "kenney-furniture"
+      ],
+      "pack": "kenney-furniture",
+      "sizeUnits": [
+        0.3908,
+        0.16,
+        0.2592
+      ],
+      "childNodes": []
+    },
+    {
+      "id": "clerk-counter",
+      "category": "shop",
+      "file": "kenney-shop/shop/cash-register.glb",
+      "nodeName": "cash-register",
+      "scaleHint": 2.0,
+      "tags": [
+        "counter",
+        "desk",
+        "clerk",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.9,
+        0.5906,
+        0.85
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "clerk-counter-alt",
+      "category": "shop",
+      "file": "kenney-shop/shop/cash-register-self.glb",
+      "nodeName": "cash-register-self",
+      "scaleHint": 2.0,
+      "tags": [
+        "counter",
+        "desk",
+        "clerk",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.9,
+        0.6928,
+        0.55
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "evidence-stand",
+      "category": "shop",
+      "file": "kenney-shop/shop/display-small.glb",
+      "nodeName": "display-small",
+      "scaleHint": 2.0,
+      "tags": [
+        "stand",
+        "pedestal",
+        "lectern",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.3911,
+        0.8326,
+        0.2834
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "storage-shelf",
+      "category": "shop",
+      "file": "kenney-shop/shop/shelf-boxes.glb",
+      "nodeName": "shelf-boxes",
+      "scaleHint": 2.0,
+      "tags": [
+        "shelf",
+        "storage",
+        "bookshelf",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.8,
+        0.8,
+        0.7
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": [
+        "carton",
+        "carton",
+        "carton",
+        "carton",
+        "carton",
+        "carton",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "meshNodes": [
+        "shelf-boxes",
+        "carton",
+        "carton",
+        "carton",
+        "carton",
+        "carton",
+        "carton",
+        "box",
+        "box",
+        "box",
+        "box"
+      ]
+    },
+    {
+      "id": "storage-shelf-bags",
+      "category": "shop",
+      "file": "kenney-shop/shop/shelf-bags.glb",
+      "nodeName": "shelf-bags",
+      "scaleHint": 2.0,
+      "tags": [
+        "shelf",
+        "storage",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.8,
+        0.8,
+        0.7
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": [
+        "bag",
+        "bag",
+        "bag",
+        "bag",
+        "bag",
+        "bag",
+        "bag",
+        "bag"
+      ],
+      "meshNodes": [
+        "shelf-bags",
+        "bag",
+        "bag",
+        "bag",
+        "bag",
+        "bag",
+        "bag",
+        "bag",
+        "bag"
+      ]
+    },
+    {
+      "id": "display-shelf",
+      "category": "shop",
+      "file": "kenney-shop/shop/shelf-end.glb",
+      "nodeName": "shelf-end",
+      "scaleHint": 2.0,
+      "tags": [
+        "shelf",
+        "storage",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.8,
+        1.05,
+        0.4781
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": [
+        "bottle",
+        "bottle",
+        "bottle",
+        "carton",
+        "carton",
+        "carton"
+      ],
+      "meshNodes": [
+        "shelf-end",
+        "bottle",
+        "bottle",
+        "bottle",
+        "carton",
+        "carton",
+        "carton"
+      ]
+    },
+    {
+      "id": "clothing-rack",
+      "category": "shop",
+      "file": "kenney-shop/shop/clothing-rack.glb",
+      "nodeName": "clothing-rack",
+      "scaleHint": 2.0,
+      "tags": [
+        "rack",
+        "coat",
+        "prop",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.8,
+        0.828,
+        0.5021
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "clothing-table",
+      "category": "shop",
+      "file": "kenney-shop/shop/clothing-table.glb",
+      "nodeName": "clothing-table",
+      "scaleHint": 2.0,
+      "tags": [
+        "table",
+        "display",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.88,
+        0.45,
+        0.58
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": [
+        "clothing",
+        "clothing",
+        "clothing"
+      ],
+      "meshNodes": [
+        "clothing-table",
+        "clothing",
+        "clothing",
+        "clothing"
+      ]
+    },
+    {
+      "id": "produce-display",
+      "category": "shop",
+      "file": "kenney-shop/shop/display-fruit.glb",
+      "nodeName": "display-fruit",
+      "scaleHint": 2.0,
+      "tags": [
+        "display",
+        "prop",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.6,
+        0.516,
+        0.6
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "bread-display",
+      "category": "shop",
+      "file": "kenney-shop/shop/display-bread.glb",
+      "nodeName": "display-bread",
+      "scaleHint": 2.0,
+      "tags": [
+        "display",
+        "prop",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.7,
+        0.5,
+        0.6
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": [
+        "bread",
+        "bread"
+      ],
+      "meshNodes": [
+        "display-bread",
+        "bread",
+        "bread"
+      ]
+    },
+    {
+      "id": "can-display",
+      "category": "shop",
+      "file": "kenney-shop/shop/display-cans.glb",
+      "nodeName": "display-cans",
+      "scaleHint": 2.0,
+      "tags": [
+        "display",
+        "prop",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.8,
+        0.3,
+        0.8
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": [
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can"
+      ],
+      "meshNodes": [
+        "display-cans",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can",
+        "can"
+      ]
+    },
+    {
+      "id": "flower-display",
+      "category": "shop",
+      "file": "kenney-shop/shop/display-flowers.glb",
+      "nodeName": "display-flowers",
+      "scaleHint": 2.0,
+      "tags": [
+        "display",
+        "plant",
+        "prop",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        1.3355,
+        1.1452,
+        1.3157
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": [
+        "flower",
+        "flower",
+        "flower",
+        "flower"
+      ],
+      "meshNodes": [
+        "display-flowers",
+        "flower",
+        "flower",
+        "flower",
+        "flower"
+      ]
+    },
+    {
+      "id": "tall-cabinet",
+      "category": "shop",
+      "file": "kenney-shop/shop/freezer.glb",
+      "nodeName": "freezer",
+      "scaleHint": 2.0,
+      "tags": [
+        "cabinet",
+        "storage",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.8,
+        0.3375,
+        0.6
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "tall-cabinet-double",
+      "category": "shop",
+      "file": "kenney-shop/shop/freezers-standing.glb",
+      "nodeName": "freezers-standing",
+      "scaleHint": 2.0,
+      "tags": [
+        "cabinet",
+        "storage",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        1.0,
+        0.9,
+        0.48
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "vending-machine",
+      "category": "shop",
+      "file": "kenney-shop/shop/gacha-machine.glb",
+      "nodeName": "gacha-machine",
+      "scaleHint": 2.0,
+      "tags": [
+        "machine",
+        "prop",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.4337,
+        0.9772,
+        0.4476
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "recycling-station",
+      "category": "shop",
+      "file": "kenney-shop/shop/bottle-return.glb",
+      "nodeName": "bottle-return",
+      "scaleHint": 2.0,
+      "tags": [
+        "prop",
+        "station",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.45,
+        1.0925,
+        0.481
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "hand-truck",
+      "category": "shop",
+      "file": "kenney-shop/shop/hand-truck.glb",
+      "nodeName": "hand-truck",
+      "scaleHint": 2.0,
+      "tags": [
+        "cart",
+        "prop",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.6545,
+        0.55,
+        0.55
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": [
+        "box"
+      ],
+      "meshNodes": [
+        "hand-truck",
+        "box"
+      ]
+    },
+    {
+      "id": "cart",
+      "category": "shop",
+      "file": "kenney-shop/shop/shopping-cart.glb",
+      "nodeName": "shopping-cart",
+      "scaleHint": 2.0,
+      "tags": [
+        "cart",
+        "prop",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.35,
+        0.3858,
+        0.5328
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "basket",
+      "category": "shop",
+      "file": "kenney-shop/shop/shopping-basket.glb",
+      "nodeName": "shopping-basket",
+      "scaleHint": 2.0,
+      "tags": [
+        "prop",
+        "container",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.35,
+        0.25,
+        0.35
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "mannequin",
+      "category": "shop",
+      "file": "kenney-shop/shop/mannequin.glb",
+      "nodeName": "mannequin",
+      "scaleHint": 2.0,
+      "tags": [
+        "figure",
+        "prop",
+        "display",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.5786,
+        0.7187,
+        0.3534
+      ],
+      "texture": "kenney-shop/shop/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "shop-wall",
+      "category": "structure",
+      "file": "kenney-shop/structure/wall.glb",
+      "nodeName": "wall",
+      "scaleHint": 2.0,
+      "tags": [
+        "wall",
+        "structure",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        1.0,
+        1.0,
+        0.6
+      ],
+      "texture": "kenney-shop/structure/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "shop-wall-corner",
+      "category": "structure",
+      "file": "kenney-shop/structure/wall-corner.glb",
+      "nodeName": "wall-corner",
+      "scaleHint": 2.0,
+      "tags": [
+        "wall",
+        "structure",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.8,
+        1.0,
+        0.8
+      ],
+      "texture": "kenney-shop/structure/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "shop-wall-window",
+      "category": "structure",
+      "file": "kenney-shop/structure/wall-window.glb",
+      "nodeName": "wall-window",
+      "scaleHint": 2.0,
+      "tags": [
+        "wall",
+        "window",
+        "structure",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        1.3,
+        1.0,
+        0.7
+      ],
+      "texture": "kenney-shop/structure/Textures/colormap.png",
+      "childNodes": [
+        "(%ignore)",
+        "Group"
+      ],
+      "meshNodes": [
+        "wall-window",
+        "(%ignore)",
+        "Group"
+      ]
+    },
+    {
+      "id": "shop-door",
+      "category": "structure",
+      "file": "kenney-shop/structure/wall-door-rotate.glb",
+      "nodeName": "wall-door-rotate",
+      "scaleHint": 2.0,
+      "tags": [
+        "door",
+        "animated",
+        "structure",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        1.3,
+        1.0,
+        0.6
+      ],
+      "texture": "kenney-shop/structure/Textures/colormap.png",
+      "childNodes": [
+        "door-left",
+        "door-right"
+      ],
+      "meshNodes": [
+        "wall-door-rotate",
+        "door-left",
+        "door-right"
+      ],
+      "animations": [
+        "open",
+        "close",
+        "open-and-close"
+      ]
+    },
+    {
+      "id": "shop-floor",
+      "category": "structure",
+      "file": "kenney-shop/structure/floor.glb",
+      "nodeName": "floor",
+      "scaleHint": 2.0,
+      "tags": [
+        "floor",
+        "tile",
+        "structure",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "texture": "kenney-shop/structure/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "shop-floor-wood",
+      "category": "structure",
+      "file": "kenney-shop/structure/floor-wood.glb",
+      "nodeName": "floor-wood",
+      "scaleHint": 2.0,
+      "tags": [
+        "floor",
+        "tile",
+        "structure",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "texture": "kenney-shop/structure/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "column-pedestal",
+      "category": "structure",
+      "file": "kenney-shop/structure/column.glb",
+      "nodeName": "column",
+      "scaleHint": 2.0,
+      "tags": [
+        "column",
+        "pedestal",
+        "structure",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.7258,
+        1.0,
+        0.7258
+      ],
+      "texture": "kenney-shop/structure/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "barrier-rail",
+      "category": "structure",
+      "file": "kenney-shop/structure/fence.glb",
+      "nodeName": "fence",
+      "scaleHint": 2.0,
+      "tags": [
+        "barrier",
+        "rail",
+        "structure",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        0.5935,
+        0.3439,
+        0.187
+      ],
+      "texture": "kenney-shop/structure/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "barrier-gate",
+      "category": "structure",
+      "file": "kenney-shop/structure/fence-door-rotate.glb",
+      "nodeName": "fence-door-rotate",
+      "scaleHint": 2.0,
+      "tags": [
+        "barrier",
+        "gate",
+        "animated",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "sizeUnits": [
+        1.05,
+        0.3939,
+        0.187
+      ],
+      "texture": "kenney-shop/structure/Textures/colormap.png",
+      "childNodes": [
+        "door-right",
+        "door-left"
+      ],
+      "meshNodes": [
+        "fence-door-rotate",
+        "door-right",
+        "door-left"
+      ],
+      "animations": [
+        "open",
+        "close",
+        "open-and-close"
+      ]
+    },
+    {
+      "id": "courtroom-column",
+      "category": "venue",
+      "file": "kenney-arena/venue/column.glb",
+      "nodeName": "column",
+      "scaleHint": 2.0,
+      "tags": [
+        "column",
+        "pillar",
+        "classical",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        0.6031,
+        1.0,
+        0.6
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "courtroom-column-short",
+      "category": "venue",
+      "file": "kenney-arena/venue/column-damaged.glb",
+      "nodeName": "column-damaged",
+      "scaleHint": 2.0,
+      "tags": [
+        "column",
+        "pillar",
+        "ruined",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        0.6,
+        0.7157,
+        0.6
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "courthouse-statue",
+      "category": "venue",
+      "file": "kenney-arena/venue/statue.glb",
+      "nodeName": "statue",
+      "scaleHint": 2.0,
+      "tags": [
+        "statue",
+        "monument",
+        "decor",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        0.7,
+        1.3363,
+        0.7
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "banner-flag",
+      "category": "venue",
+      "file": "kenney-arena/venue/banner.glb",
+      "nodeName": "banner",
+      "scaleHint": 2.0,
+      "tags": [
+        "flag",
+        "banner",
+        "decor",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        0.6,
+        1.025,
+        0.225
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "trophy-cup",
+      "category": "venue",
+      "file": "kenney-arena/venue/trophy.glb",
+      "nodeName": "trophy",
+      "scaleHint": 2.0,
+      "tags": [
+        "trophy",
+        "award",
+        "prop",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        0.5693,
+        0.4774,
+        0.4515
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "venue-wall",
+      "category": "venue",
+      "file": "kenney-arena/venue/wall.glb",
+      "nodeName": "wall",
+      "scaleHint": 2.0,
+      "tags": [
+        "wall",
+        "structure",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        1.0,
+        1.0,
+        0.6
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "venue-wall-corner",
+      "category": "venue",
+      "file": "kenney-arena/venue/wall-corner.glb",
+      "nodeName": "wall-corner",
+      "scaleHint": 2.0,
+      "tags": [
+        "wall",
+        "structure",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        0.8,
+        1.0,
+        0.8
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "venue-gate",
+      "category": "venue",
+      "file": "kenney-arena/venue/wall-gate.glb",
+      "nodeName": "wall-gate",
+      "scaleHint": 2.0,
+      "tags": [
+        "gate",
+        "door",
+        "structure",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        1.0,
+        1.0,
+        0.6
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": [
+        "gate"
+      ],
+      "meshNodes": [
+        "wall-gate",
+        "gate"
+      ]
+    },
+    {
+      "id": "audience-riser",
+      "category": "venue",
+      "file": "kenney-arena/venue/stairs.glb",
+      "nodeName": "stairs",
+      "scaleHint": 2.0,
+      "tags": [
+        "stairs",
+        "bleacher",
+        "seating",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        1.0,
+        0.5,
+        1.0
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "audience-riser-corner",
+      "category": "venue",
+      "file": "kenney-arena/venue/stairs-corner.glb",
+      "nodeName": "stairs-corner",
+      "scaleHint": 2.0,
+      "tags": [
+        "stairs",
+        "bleacher",
+        "seating",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        1.0,
+        0.5,
+        1.0
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "audience-riser-corner-inner",
+      "category": "venue",
+      "file": "kenney-arena/venue/stairs-corner-inner.glb",
+      "nodeName": "stairs-corner-inner",
+      "scaleHint": 2.0,
+      "tags": [
+        "stairs",
+        "bleacher",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        1.0,
+        0.5,
+        1.0
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "stage-border",
+      "category": "venue",
+      "file": "kenney-arena/venue/border-straight.glb",
+      "nodeName": "border-straight",
+      "scaleHint": 2.0,
+      "tags": [
+        "border",
+        "edge",
+        "structure",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        1.0,
+        0.4,
+        0.6
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "stage-border-corner",
+      "category": "venue",
+      "file": "kenney-arena/venue/border-corner.glb",
+      "nodeName": "border-corner",
+      "scaleHint": 2.0,
+      "tags": [
+        "border",
+        "edge",
+        "structure",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        0.8,
+        0.4,
+        0.8
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "platform-block",
+      "category": "venue",
+      "file": "kenney-arena/venue/block.glb",
+      "nodeName": "block",
+      "scaleHint": 2.0,
+      "tags": [
+        "block",
+        "platform",
+        "riser",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        1.0,
+        0.5,
+        1.0
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "rubble",
+      "category": "venue",
+      "file": "kenney-arena/venue/bricks.glb",
+      "nodeName": "bricks",
+      "scaleHint": 2.0,
+      "tags": [
+        "debris",
+        "prop",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        0.772,
+        0.4125,
+        0.8469
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "venue-floor",
+      "category": "venue",
+      "file": "kenney-arena/venue/floor.glb",
+      "nodeName": "floor",
+      "scaleHint": 2.0,
+      "tags": [
+        "floor",
+        "tile",
+        "structure",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "venue-floor-detail",
+      "category": "venue",
+      "file": "kenney-arena/venue/floor-detail.glb",
+      "nodeName": "floor-detail",
+      "scaleHint": 2.0,
+      "tags": [
+        "floor",
+        "tile",
+        "structure",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        1.0,
+        0.07,
+        1.0
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "tree",
+      "category": "venue",
+      "file": "kenney-arena/venue/tree.glb",
+      "nodeName": "tree",
+      "scaleHint": 2.0,
+      "tags": [
+        "plant",
+        "outdoor",
+        "prop",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        0.65,
+        1.9172,
+        0.6511
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": []
+    },
+    {
+      "id": "equipment-rack",
+      "category": "venue",
+      "file": "kenney-arena/venue/weapon-rack.glb",
+      "nodeName": "weapon-rack",
+      "scaleHint": 2.0,
+      "tags": [
+        "rack",
+        "prop",
+        "kenney-arena"
+      ],
+      "pack": "kenney-arena",
+      "sizeUnits": [
+        0.78,
+        0.4667,
+        0.45
+      ],
+      "texture": "kenney-arena/venue/Textures/colormap.png",
+      "childNodes": [
+        "Group"
+      ],
+      "meshNodes": [
+        "weapon-rack",
+        "Group"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "clerk",
+      "file": "kenney-shop/character/character-employee.glb",
+      "nodeName": "character-employee",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "rigged",
+        "animated",
+        "apron",
+        "kenney-shop"
+      ],
+      "pack": "kenney-shop",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.7234,
+        0.4185
+      ],
+      "texture": "kenney-shop/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "speaker-casual",
+      "file": "kenney-characters/character/character-male-a.glb",
+      "nodeName": "character-male-a",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "male",
+        "casual",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.6713,
+        0.34
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "speaker-casual-2",
+      "file": "kenney-characters/character/character-male-b.glb",
+      "nodeName": "character-male-b",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "male",
+        "casual",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.6613,
+        0.3895
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "judge",
+      "file": "kenney-characters/character/character-male-c.glb",
+      "nodeName": "character-male-c",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "male",
+        "dark-outfit",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.7928,
+        0.4607
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "speaker-suitable",
+      "file": "kenney-characters/character/character-male-d.glb",
+      "nodeName": "character-male-d",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "male",
+        "suit",
+        "dark",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.7218,
+        0.34
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "speaker-suitable-2",
+      "file": "kenney-characters/character/character-male-e.glb",
+      "nodeName": "character-male-e",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "male",
+        "suit",
+        "grey",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.676,
+        0.342
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "student-a",
+      "file": "kenney-characters/character/character-male-f.glb",
+      "nodeName": "character-male-f",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "male",
+        "young",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.6713,
+        0.34
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "student-b",
+      "file": "kenney-characters/character/character-male-g.glb",
+      "nodeName": "character-male-g",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "male",
+        "young",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.6713,
+        0.399
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "audience-a",
+      "file": "kenney-characters/character/character-female-a.glb",
+      "nodeName": "character-female-a",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "female",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        1.0988,
+        0.7755,
+        0.4995
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "audience-b",
+      "file": "kenney-characters/character/character-female-b.glb",
+      "nodeName": "character-female-b",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "female",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.7234,
+        0.4185
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "audience-c",
+      "file": "kenney-characters/character/character-female-c.glb",
+      "nodeName": "character-female-c",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "female",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.7755,
+        0.4995
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "opponent-casual",
+      "file": "kenney-characters/character/character-female-d.glb",
+      "nodeName": "character-female-d",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "female",
+        "grey",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.7755,
+        0.4995
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "speaker-suitable-f",
+      "file": "kenney-characters/character/character-female-e.glb",
+      "nodeName": "character-female-e",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "female",
+        "dark-suit",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.7165,
+        0.5271
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "student-c",
+      "file": "kenney-characters/character/character-female-f.glb",
+      "nodeName": "character-female-f",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "female",
+        "young",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.6713,
+        0.4411
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    },
+    {
+      "id": "bailiff",
+      "file": "kenney-characters/character/character-worker.glb",
+      "nodeName": "character-worker",
+      "animations": [
+        "idle",
+        "emote-yes",
+        "emote-no",
+        "interact-right",
+        "interact-left",
+        "holding-both",
+        "sit",
+        "walk",
+        "static"
+      ],
+      "allAnimations": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "tags": [
+        "male",
+        "cap",
+        "rigged",
+        "kenney-characters"
+      ],
+      "pack": "kenney-characters",
+      "scaleHint": 2.0,
+      "skeletonNodes": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head",
+        "body-mesh",
+        "head-mesh"
+      ],
+      "meshNodes": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "sizeUnits": [
+        0.7672,
+        0.8241,
+        0.464
+      ],
+      "texture": "kenney-characters/character/Textures/colormap.png",
+      "extraAnimations": [
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "drive",
+        "die",
+        "pick-up",
+        "holding-right",
+        "holding-left",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ]
+    }
+  ]
+}
