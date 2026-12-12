@@ -13,7 +13,7 @@ can win three different ways: out-evidence them, bait a fallacy and counter it, 
 ```bash
 npm install
 npm run dev        # http://localhost:5177
-npm test           # 118 tests, pure logic, no browser needed
+npm test           # 163 tests, pure logic, no browser needed
 npm run typecheck  # tsc -b over src/ and tests/
 npm run build      # production bundle into dist/
 ```
@@ -196,8 +196,22 @@ Tests run in a node environment against the pure core; `tests/fixtures.ts` build
 fixed seeds so a failure reproduces exactly. `tsconfig.app.json` includes `tests`, so the suites
 are typechecked against the implementation and cannot silently drift from a renamed export.
 
+## Publish
+
+```bash
+npm run build && npm run pages:publish   # https://pholoshos.github.io/gavel-web/
+```
+
+`scripts/publish-pages.mjs` replaces the tree of **pholoshos/gavel-web** with `dist/` and pushes it;
+Pages deploys that branch. A branch deploy is used rather than an Actions workflow because
+self-authored workflows cannot start on this account while its billing is locked — a branch build
+runs on GitHub's own pipeline and needs no runner minutes. Because the build is served under a
+project path, `vite.config.ts` sets `base: './'` and every public asset url is prefixed with
+`import.meta.env.BASE_URL` rather than starting at `/`.
+
 ## Not in this slice
 
-- No Colyseus/Nakama server is shipped — only the seam it would plug into, exercised by tests.
-- No voice input, no moderation pipeline, no account system.
+- No Colyseus/Nakama server is shipped — the authoritative duel runs in the existing Express app,
+  on the same reducer this repo builds, reached through the `/gavel` socket namespace.
+- No voice input, no moderation pipeline.
 - The Daily Motion is deterministic per date rather than server-curated.

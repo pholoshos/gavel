@@ -15,7 +15,8 @@
     "voice:dry": "node scripts/render-voice.mjs --dry-run",
     "voice:list": "node scripts/render-voice.mjs --list-voices",
     "engine:bundle": "vite build --config vite.engine.config.ts",
-    "engine:vendor": "node scripts/vendor-engine.mjs"
+    "engine:vendor": "node scripts/vendor-engine.mjs",
+    "pages:publish": "node scripts/publish-pages.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
